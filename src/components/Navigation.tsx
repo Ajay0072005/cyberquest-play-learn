@@ -24,7 +24,12 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 
-export const Navigation: React.FC = () => {
+type NavigationProps = {
+  variant?: "default" | "landing";
+};
+
+export const Navigation: React.FC<NavigationProps> = ({ variant = "default" }) => {
+  const isLanding = variant === "landing";
   const location = useLocation();
   const navigate = useNavigate();
   const { user, signOut } = useAuth();
@@ -66,28 +71,29 @@ export const Navigation: React.FC = () => {
   };
   
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
-      <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+    <nav className={isLanding ? "sticky top-0 z-50 border-b border-border/70 bg-background/95 backdrop-blur-md" : "fixed top-0 left-0 right-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-md"}>
+      <div className={`container mx-auto flex items-center justify-between ${isLanding ? "h-[72px] max-w-7xl px-4 sm:px-6 lg:px-10" : "px-4 py-4"}`}>
         <div className="flex items-center gap-1">
           {location.pathname !== "/" && <BackButton fallback="/" />}
           <Link to="/" className="flex items-center gap-2">
-            <img src={logo} alt="CyberQuest" className="h-12 w-12" />
-          <h1 className="text-xl md:text-2xl font-cyber font-bold text-foreground">
-            CyberQuest
-          </h1>
-        </Link>
+            <img src={logo} alt="CyberQuest" className={isLanding ? "h-10 w-10" : "h-12 w-12"} />
+            <span className="text-xl font-cyber font-bold text-foreground md:text-2xl">
+              Cyber<span className={isLanding ? "text-cyber-blue" : "text-foreground"}>Quest</span>
+            </span>
+          </Link>
         </div>
         
         {/* Desktop Navigation */}
         <div className="hidden md:flex items-center gap-6">
           {navLinks.map((link) => (
-            <Link 
+            <Link
               key={link.to}
-              to={link.to} 
-              className={`transition-colors ${
-                location.pathname === link.to 
-                  ? 'text-primary cyber-glow' 
-                  : 'text-muted-foreground hover:text-primary'
+              to={link.to}
+              aria-current={location.pathname === link.to || (isLanding && location.pathname === "/" && link.to === "/dashboard") ? "page" : undefined}
+              className={`relative px-3 py-2 text-sm font-medium transition-colors ${
+                location.pathname === link.to || (isLanding && location.pathname === "/" && link.to === "/dashboard")
+                  ? "text-primary after:absolute after:inset-x-3 after:-bottom-1 after:h-0.5 after:bg-primary"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
               {link.label}
@@ -95,8 +101,8 @@ export const Navigation: React.FC = () => {
           ))}
           <DropdownMenu>
             <DropdownMenuTrigger className={`flex items-center gap-1 transition-colors ${
-              location.pathname.startsWith('/path/') 
-                ? 'text-primary cyber-glow' 
+              (location.pathname.startsWith('/path/') || location.pathname.startsWith('/career-roles'))
+                ? 'text-primary' 
                 : 'text-muted-foreground hover:text-primary'
             }`}>
               Career Path
@@ -258,12 +264,12 @@ export const Navigation: React.FC = () => {
             <>
               <Link to="/login" className="hidden sm:block">
                 <Button variant="ghost">
-                  Sign In
+                  {isLanding ? "Log In" : "Sign In"}
                 </Button>
               </Link>
               <Link to="/register">
-                <Button variant="cyber" className="text-sm">
-                  Get Started
+                <Button variant={isLanding ? "default" : "cyber"} className={isLanding ? "font-semibold" : "text-sm"}>
+                  {isLanding ? "Join for FREE" : "Get Started"}
                 </Button>
               </Link>
               

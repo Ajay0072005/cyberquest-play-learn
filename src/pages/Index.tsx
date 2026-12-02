@@ -33,11 +33,11 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <Navigation />
+      <Navigation variant="landing" />
       <Hero />
       
       {/* Career Path Section */}
-      <section className="py-20 bg-gradient-to-b from-background to-muted/20">
+      <section className="bg-background py-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">
@@ -51,7 +51,7 @@ const Index = () => {
           {/* Career Path Timeline */}
           <div className="relative max-w-4xl mx-auto">
             {/* Vertical line */}
-            <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary via-purple-500 to-primary/30 transform md:-translate-x-1/2" />
+            <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary via-primary/70 to-primary/20 transform md:left-1/2 md:-translate-x-1/2" />
             
             {careerPaths.map((stage, index) => {
               const IconComponent = stage.icon;
@@ -71,8 +71,8 @@ const Index = () => {
                       <Card className="border-border hover:border-primary/40 transition-all hover:scale-[1.01] group cursor-pointer">
                         <CardContent className="p-6">
                           <div className="flex items-start gap-4">
-                            <div className={`h-14 w-14 rounded-xl bg-gradient-to-br ${stage.color} flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform`}>
-                              <IconComponent className="h-7 w-7 text-white" />
+                            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-md border border-primary/20 bg-primary/10 transition-transform group-hover:scale-105">
+                              <IconComponent className="h-7 w-7 text-primary" />
                             </div>
                             <div className="flex-1">
                               <div className="flex items-center gap-2 mb-1">
