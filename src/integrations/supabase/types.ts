@@ -26,6 +26,7 @@ export type Database = {
           requirement_type: string
           requirement_value: number
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -59,6 +60,7 @@ export type Database = {
           id: string
           incident_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
@@ -93,6 +95,7 @@ export type Database = {
           incident_id: string
           note: string
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           created_at?: string
@@ -134,6 +137,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           approved?: boolean
           approved_at?: string | null
@@ -192,6 +196,7 @@ export type Database = {
           records_imported: number
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -218,6 +223,7 @@ export type Database = {
           id: string
           prompt: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -243,6 +249,7 @@ export type Database = {
           points_earned: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string
           id?: string
@@ -271,6 +278,7 @@ export type Database = {
           user_id: string
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -298,6 +306,7 @@ export type Database = {
           viewed_at: string
           viewer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: string
           profile_user_id: string
@@ -331,6 +340,7 @@ export type Database = {
           user_id: string
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_tutor_avatar?: Json | null
           ai_tutor_name?: string | null
@@ -376,6 +386,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -398,6 +409,7 @@ export type Database = {
           reason: string | null
           threat_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           flagged_by: string
@@ -431,6 +443,7 @@ export type Database = {
           latitude: number | null
           longitude: number | null
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           country?: string | null
@@ -479,6 +492,7 @@ export type Database = {
           threat_type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           confidence?: number | null
@@ -554,6 +568,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           achievement_id: string
           earned_at?: string
@@ -583,6 +598,7 @@ export type Database = {
           following_id: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           follower_id: string
@@ -604,6 +620,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
