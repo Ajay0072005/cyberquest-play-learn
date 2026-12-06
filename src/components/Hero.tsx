@@ -1,8 +1,7 @@
 import React from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, BriefcaseBusiness, ChartNoAxesColumn, Monitor, PlayCircle, Trophy } from "lucide-react";
-import { Link } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import heroImage from "@/assets/cyberquest-home-hero.png.asset.json";
 
 const homeHighlights = [
@@ -38,7 +37,7 @@ const homeHighlights = [
 
 export const Hero: React.FC = () => {
   const navigate = useNavigate();
-  const scrollToChallenges = () => document.getElementById("training")?.scrollIntoView({ behavior: "smooth" });
+  const scrollToChallenges = () => document.getElementById("challenges")?.scrollIntoView({ behavior: "smooth" });
 
   return (
     <section className="relative isolate overflow-hidden bg-background">
@@ -89,19 +88,19 @@ export const Hero: React.FC = () => {
           </div>
         </div>
 
-        <div className="mt-auto grid grid-cols-1 gap-4 border-t border-border/70 pt-6 sm:grid-cols-2 sm:gap-5 md:mt-16 lg:grid-cols-4 lg:gap-0 lg:pt-7">
+        <div className="mt-auto grid grid-cols-2 gap-3 border-t border-border/70 pt-6 sm:gap-5 md:mt-16 lg:grid-cols-4 lg:gap-0 lg:pt-7">
           {homeHighlights.map((item, index) => {
             const Icon = item.icon;
             return (
               <Link
                 key={item.title}
                 to={item.to}
-                className={`group flex items-center gap-3 rounded-sm py-1 outline-none focus-visible:ring-2 focus-visible:ring-ring lg:px-5 ${index > 0 ? "lg:border-l lg:border-border/70" : "lg:pl-0"}`}
+                className={`group flex items-center gap-2 rounded-sm py-1 outline-none focus-visible:ring-2 focus-visible:ring-ring sm:gap-3 lg:px-5 ${index > 0 ? "lg:border-l lg:border-border/70" : "lg:pl-0"}`}
               >
-                <Icon className={`h-9 w-9 shrink-0 ${item.color} transition-transform group-hover:-translate-y-0.5`} strokeWidth={1.8} />
+                <Icon className={`h-7 w-7 shrink-0 sm:h-9 sm:w-9 ${item.color} transition-transform group-hover:-translate-y-0.5`} strokeWidth={1.8} />
                 <span className="min-w-0">
-                  <span className="block font-semibold text-foreground transition-colors group-hover:text-primary">{item.title}</span>
-                  <span className="mt-0.5 block text-sm leading-snug text-muted-foreground">{item.description}</span>
+                  <span className="block text-sm font-semibold text-foreground transition-colors group-hover:text-primary sm:text-base">{item.title}</span>
+                  <span className="mt-0.5 block text-xs leading-snug text-muted-foreground sm:text-sm">{item.description}</span>
                 </span>
               </Link>
             );

@@ -43,7 +43,7 @@ interface Message {
 const HIDDEN_ROUTE_PREFIXES = ['/chat', '/settings', '/profile'];
 
 const shouldHideChatBot = (pathname: string) =>
-  HIDDEN_ROUTE_PREFIXES.some((route) => pathname === route || pathname.startsWith(`${route}/`));
+  pathname === '/' || HIDDEN_ROUTE_PREFIXES.some((route) => pathname === route || pathname.startsWith(`${route}/`));
 
 export const ChatBot: React.FC = () => {
   const { user } = useAuth();
