@@ -6,4 +6,4 @@
 - [x] Add an explicit landing navigation style while preserving navigation on other pages
 - [x] Hide the floating chatbot from the public landing page
 - [x] Keep the existing career journey and training sections, with homepage styling aligned to the current theme
-- [ ] Verify desktop and mobile layouts, navigation links, scroll action, and preview health
+- [x] Verify desktop and mobile layouts, navigation links, scroll action, and preview health
